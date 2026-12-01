@@ -1,15 +1,12 @@
+from fastapi import APIRouter
 
-from fastapi import FastAPI
-
-app = FastAPI()
-
-
-@app.get("/")
-def home():
-    return {"message": "Product Catalog Backend"}
+router = APIRouter(
+    prefix="/products",
+    tags=["Products"]
+)
 
 
-@app.get("/products")
+@router.get("")
 def get_products():
     return [
         {
