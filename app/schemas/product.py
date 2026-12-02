@@ -16,3 +16,6 @@ class ProductCreate(ProductBase):
 
 class ProductResponse(ProductBase):
     id: int
+
+class ProductUpdate(ProductBase):
+    pass
