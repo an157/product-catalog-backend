@@ -6,10 +6,13 @@ from app.schemas.product import (
     ProductUpdate
 )
 
+S3_BASE_URL = "https://product-catalog-images-an157.s3.us-east-2.amazonaws.com"
+
 router = APIRouter(
     prefix="/products",
     tags=["Products"]
 )
+
 
 products_db = [
     {
@@ -18,7 +21,7 @@ products_db = [
         "description": "Gaming laptop",
         "price": 999.99,
         "category": "Electronics",
-        "image_url": None,
+        "image_url": f"{S3_BASE_URL}/products/laptop.jpg",
         "stock": 10
     },
     {
@@ -27,8 +30,26 @@ products_db = [
         "description": "Wireless mouse",
         "price": 49.99,
         "category": "Accessories",
-        "image_url": None,
+        "image_url": f"{S3_BASE_URL}/products/mouse.jpg",
         "stock": 50
+    },
+    {
+        "id": 3,
+        "name": "Keyboard",
+        "description": "Mechanical keyboard",
+        "price": 89.99,
+        "category": "Accessories",
+        "image_url": f"{S3_BASE_URL}/products/keyboard.jpg",
+        "stock": 30
+    },
+    {
+        "id": 4,
+        "name": "Monitor",
+        "description": "27-inch monitor",
+        "price": 249.99,
+        "category": "Electronics",
+        "image_url": f"{S3_BASE_URL}/products/monitor.jpg",
+        "stock": 20
     }
 ]
 
@@ -81,6 +102,22 @@ def update_product(product_id: int, product: ProductUpdate):
             products_db[i] = updated_product
 
             return updated_product
+
+    raise HTTPException(
+        status_code=404,
+        detail="Product not found"
+    )
+
+@router.delete("/{product_id}", status_code=204)
+def delete_product(product_id: int):
+
+    for i, product in enumerate(products_db):
+
+        if product["id"] == product_id:
+
+            products_db.pop(i)
+
+            return
 
     raise HTTPException(
         status_code=404,
